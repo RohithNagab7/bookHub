@@ -11,20 +11,14 @@ const InputFieldComp = React.forwardRef<HTMLInputElement, NoCodeInputProps>(
     return (
       <div className="flex flex-col w-full">
         <div className="flex justify-between items-center mb-1">
-          {heading && (
-            <label
-              className={`font-medium `}
-            >
-              {heading}
-            </label>
-          )}
+          {heading && <label className={`font-medium `}>{heading}</label>}
         </div>
 
         <input
           type={type}
           name={name}
           ref={ref}
-          className="w-full border border-gray-300 rounded px-2 py-1 focus:border-orange-500 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+          className="w-full p-2 border rounded-xl border-gray-400 hover:border-[#fe6c02] focus:border-[#fe6c02]  outline-none"
           {...rest}
         />
 

@@ -33,7 +33,7 @@ export const BookMapping = {
   [BookFields.YEAR]: {
     heading: "Published Year",
     name: "year",
-    type: "number",
+    type: "text",
     required: true,
   },
   [BookFields.STATUS]: {

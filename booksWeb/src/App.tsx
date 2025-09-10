@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 // import { Provider } from "react-redux";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // import {store} from "./store/Store"; 
@@ -18,22 +18,24 @@ function App() {
 
   return (
     // <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <Router>
-          <Suspense
-            fallback={
-              <div className="flex justify-center items-center h-screen">
-                <CircularProgress />
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/" element={<DashboardPage />} />
-              <Route path="/add-book" element={<AddBookPage />} />
-            </Routes>
-          </Suspense>
-        </Router>
-      </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>
+      <Router>
+        <Suspense
+          fallback={
+            <div className="flex justify-center items-center h-screen">
+              <CircularProgress />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/addbook/:id?" element={<AddBookPage />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </Suspense>
+      </Router>
+    </QueryClientProvider>
     // </Provider>
   );
 }

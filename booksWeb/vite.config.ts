@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://crudcrud.com/api/8a3e9441eb1040739587ea366ab67ee1",
+        target: "https://crudcrud.com/api/b04b8193e53b4eaaa29e97ab59d690d7",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },

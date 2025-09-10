@@ -1,69 +1,59 @@
-# React + TypeScript + Vite
+Book Management App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a React + TypeScript application for managing books. It allows users to add, view, and delete books. The app focuses on form validation, interactive tables, and smooth API handling.
 
-Currently, two official plugins are available:
+Functionality ->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Add Book
 
-## Expanding the ESLint configuration
+Users can add a new book by filling in the form.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Validation is handled using Zod + React Hook Form (title, author, genre, year, status).
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Year field only accepts valid integers (string inputs are converted and validated).
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+View Books
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+All books are displayed in a Material-UI DataGrid.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Table headers have a light orange background.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+All table cells, including buttons, are center-aligned.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Delete Book
+
+Each row has a delete button.
+
+On success, the books list is automatically refetched using React Query.
+
+Tech Stack
+
+React (TypeScript) → core framework
+
+Material-UI (MUI DataGrid) → for table and UI styling
+
+TailwindCSS → for utility-first styling (buttons, colors, hover effects)
+
+React Query → for data fetching, caching, mutations, and auto-refetching
+
+React Hook Form + Zod → for form handling and validation
+
+API Handling
+
+Data Fetching
+
+useQuery(["books"], getBooks) is used to fetch the list of books.
+
+When navigating back to the page, React Query ensures the data is fresh (or refetched if stale).
+
+Mutations (Delete, Add, etc.)
+
+useMutation is used for deleting books.
+
+On success, queryClient.invalidateQueries(["books"]) is called to trigger a refetch of the books list.
+
+Error Handling
+
+If an API call fails, errors can be caught inside onError of useMutation or useQuery.
+
+This allows showing proper error messages (e.g., network failure, server errors).
